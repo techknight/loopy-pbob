@@ -1442,7 +1442,7 @@ covers the boss round too: its second pass is a `DrawBoss` that puts the generat
 between its halves.
 
 **The fallers now go over the wheel, as in 1P.** The fix for the missing pop effects
-(`c26fa83`) had put them before `DrawGear`. The original can't draw a faller under the
+had put them before `DrawGear`. The original can't draw a faller under the
 wheel: the wheel is BG1 map cells and a faller is a sprite. The strips also need the
 fallers after the wheel's strip. Nothing else moved:
 - The sparkles and the boss stay between the field and the wheel.
@@ -1661,8 +1661,8 @@ strips miss on every aim, the clear restores what the sprites covered, and the b
 sends it.
 
 **Console, fourth versus log (2026-11-22, `LoopyPbob-US-profile1.sav`, 83 windows, against
-the computer).** Built as before (`PROFILE=1 PROFFINE=1 PROFLOG=1`), on main at 23139b1:
-after the attract's versus demo (the deal's order, the wider compress counters), the mouse
+the computer).** Built as before (`PROFILE=1 PROFFINE=1 PROFLOG=1`), on main as it stood
+then, after the attract's versus demo (the deal's order, the wider compress counters), the mouse
 (the controller scan's mode) and the music clock (the tick handler reads ITU2 on the
 console, and so does `LP_ClockFine`). The question was whether any of them cost versus a
 little. None did:

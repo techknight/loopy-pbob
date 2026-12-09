@@ -195,7 +195,7 @@ Two more came out of it, both now ported:
     **always panel 0 plus the round number**, round 100 included, and
     **FINAL ROUND (panel 1) is the VERSUS card** -- the last game of a
     match. The port had been showing FINAL ROUND with no number from
-    round 99 on since `b91b9df`, which asserted it without a trace.
+    round 99 on, from a change that asserted it without a trace.
     `lua/out/post99_o01.png` is the original's own round-100 intro
     and reads **ROUND 100**; the port's now diffs to zero against it
     (2069 white pixels, nothing either way).
@@ -350,7 +350,7 @@ port counted shots that stick, which has not been true for some time.
 
 ## Port status
 
-Implemented (src/boss.c, `3b777be`): palace backdrop from the ROM theme
+Implemented (src/boss.c): palace backdrop from the ROM theme
 block (see docs/gfx.md -- the map is ROM data at the char stream's
 end), the measured HP/scoring/timeout/win flow.
 

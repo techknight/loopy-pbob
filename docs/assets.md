@@ -98,7 +98,7 @@ the game's own ROM tables as they are found.
 2. **Two ROMSETs build** (`us`, `jp`), each producing its own ROM from its
    own image. The European releases are not supported.
    Getting there took roughly a dozen US-centric assumptions out of the
-   extractor across `a6b937d`, `0d168d9` and `7cb5bc8` -- nearly all of
+   extractor, over three commits -- nearly all of
    one kind: an address hardcoded where the code that uses it could
    have been read instead. The title and menu offset tables are gone
    entirely; `title_offsets()` and `menu_offsets()` walk the two

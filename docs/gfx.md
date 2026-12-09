@@ -14,8 +14,8 @@ Key streams (identical bytes in ALL FOUR ROM images):
 - Backdrop tile sets per stage theme from ~0x30000 onward; more streams
   enumerable with the scanner per captured screen.
 - **Title screens (SOLVED + shipped)**: logo BG map at VRAM 0xA000 and
-  starfield map at 0xB000 (code-generated; arrangements committed as
-  data/title_{us,jp}.txt), text layer at 0xB800 with the 2bpp ASCII font
+  starfield map at 0xB000 (code-generated; the port reads both maps from
+  the ROM at build time, `tools/extract_pb.py` TITLE), text layer at 0xB800 with the 2bpp ASCII font
   (char = 0x1A0 + ascii - 0x20; the "48-tile" font is really 96 2bpp
   glyphs). Streams: logo US 0x07047F (209) / JP 0x0703B8 (245); star
   chars US 0x55FB2 / JP 0x55FAF (11); font US 0x06EE73 / JP 0x06ED7F;

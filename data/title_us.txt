@@ -1,8 +1,0 @@
-# US title-screen arrangement, transcribed from the runtime
-# tilemaps (logo BG map at VRAM 0xA000, starfield BG map at 0xB000) --
-# code-generated at runtime, so measured data like the other maps.
-# The logo tilemap now extracts from ROM (see extract_pb.py TITLE
-# logomap/logo_box); only sprite/text placements remain here.
-# The starfield map is extracted from ROM at build time (two 32x32
-# twinkle pages; see extract_pb.py TITLE starmap offsets).
-star
