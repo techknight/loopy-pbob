@@ -1,0 +1,97 @@
+# The one hand-made element of the port's audio: which uPD937 preset
+# stands in for each of the SPC700 driver's 18 instruments (docs/audio.md
+# "Instruments"). Everything else -- every note, its time, its length,
+# its pitch -- is read off the ROM by tools/pb_seq.py; this file only
+# says what timbre plays it, because the Loopy's synth cannot play the
+# BRR samples the original uses.
+#
+# `program` is a Casio preset (tools/sound/programs.json, read out of
+# the sound ROM; nothing in that ROM names them, and these choices are
+# by description, to be revised by ear). `kind = "melodic"` plays the
+# decoded notes; `kind = "perc"` plays every hit of the instrument at
+# `note`, a slot of the drum kit (program 39), because a one-shot
+# sample with no pitch to derive has no note to map. `base` overrides
+# the derived MIDI note of the driver's note $80 for a melodic
+# instrument whose sample is a one-shot (no loop, so no period to
+# measure); the value here is the autocorrelation estimate.
+#
+# Channel plan (tools/pb_audio.py): music on channels 0, 1 and 3 -- the
+# three most-used programs of a song, drums on 3 -- and every effect on
+# channel 2, one at a time, which is exactly the original's slot 9.
+
+[inst.0]   # looped wave, the lead of most songs and the menu/fire sounds
+kind = "melodic"
+program = 108
+
+[inst.1]   # looped wave (versus round-end, the menu)
+kind = "melodic"
+program = 108
+
+[inst.2]   # one-shot, wide range: a struck timbre
+kind = "melodic"
+program = 1
+base = 28.8
+
+[inst.3]   # looped wave (the volley's rising tail $08, the jingles)
+kind = "melodic"
+program = 16
+
+[inst.4]   # looped wave two octaves down: bass
+kind = "melodic"
+program = 87
+
+[inst.5]   # looped wave (hurry-up, boss hop, the pause tune)
+kind = "melodic"
+program = 108
+
+[inst.6]   # looped wave (falling bubbles $07, the title)
+kind = "melodic"
+program = 4
+
+[inst.7]   # long loop three octaves down: bass
+kind = "melodic"
+program = 19
+
+[inst.8]   # looped wave (orbs, the round music)
+kind = "melodic"
+program = 96
+
+[inst.9]   # one-shot, low range: a drum
+kind = "perc"
+note = 36
+
+[inst.10]  # one-shot, the round intro sound
+kind = "perc"
+note = 49
+
+[inst.11]  # one-shot (the ceiling $0A, round card, ROUND CLEAR)
+kind = "perc"
+note = 43
+
+[inst.12]  # one-shot, the lose sting's hit
+kind = "perc"
+note = 36
+
+[inst.13]  # one-shot: the pop
+kind = "perc"
+note = 62
+
+[inst.14]  # one-shot (confirm, ROUND CLEAR, versus): a snare-like hit
+kind = "perc"
+note = 39
+
+[inst.15]  # looped wave (the endings)
+kind = "melodic"
+program = 108
+
+[inst.16]  # one-shot: the orbs (the alternate block C swaps this sample)
+kind = "perc"
+note = 45
+
+[inst.17]  # one-shot: the water orb (swapped by the alternate block C too)
+kind = "perc"
+note = 87
+
+# The alternate block C (rounds 3, 12, 16, 28, 33, 43, 49, 57, 68, 73, 78,
+# 87, 93, 98; docs/audio.md) replaces samples 16 and 17. Its instruments
+# take the same presets; the difference is not one the port can voice.

@@ -1,0 +1,51 @@
+# Host build of the game core.
+#
+# Compiles the same src/ natively, so the core can be exercised without a
+# Loopy or an emulator in the way. src/ is kept free of hardware dependencies
+# precisely so this is possible -- if this build ever needs a #ifdef to
+# succeed, something has leaked into the wrong directory.
+#
+# Sanitisers are on by default. The target has no MMU and no fault handler
+# worth the name, so an out-of-bounds write there is a mystery days later;
+# here it is a stack trace immediately.
+#
+#   make -f Makefile.host && ./pbhost
+#
+# Asset headers come from `make gen` and are shared with the cartridge build.
+
+CC ?= cc
+BIN = ./pbhost
+
+SRCS = $(wildcard src/*.c) host/main.c
+
+CFLAGS  = -O1 -g -std=c99
+CFLAGS += -Wall -Wextra -Wshadow -Wconversion -Wno-sign-conversion
+CFLAGS += -Isrc -Ihost
+CFLAGS += -DPB_HOST
+
+SAN ?= 1
+ifeq ($(SAN),1)
+CFLAGS  += -fsanitize=address,undefined -fno-omit-frame-pointer
+LDFLAGS += -fsanitize=address,undefined
+endif
+
+GEN_HEADERS = src/pb_levels.h src/pb_buildcfg.h src/pb_data.h
+
+.PHONY: all clean check golden
+
+all: $(BIN)
+
+$(GEN_HEADERS):
+	$(MAKE) gen
+
+$(BIN): $(GEN_HEADERS) $(SRCS)
+	$(CC) $(CFLAGS) $(SRCS) $(LDFLAGS) -o $@
+
+# Self-checks land with the game core (M2): golden replays in test/inputs
+# against test/golden, plus targeted invariants (grid, match, drop, bounce).
+check: $(BIN)
+	$(BIN) selftest
+
+clean:
+	rm -f $(BIN)
+	rm -rf $(BIN).dSYM

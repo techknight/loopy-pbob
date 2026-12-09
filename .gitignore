@@ -1,0 +1,54 @@
+# Build output
+/obj/
+/build/
+/LoopyPbob-*.bin
+/release/
+
+# Emulator artifacts. LoopyMSE derives the SRAM save file from the ROM path,
+# so it lands here rather than in the emulator's own directory.
+/LoopyPbob-*.sav
+
+# SNES ROM images are not part of this repository and must never be added.
+*.sfc
+*.smc
+
+# Generated from the SNES ROM(s) at build time -- never committed
+/src/pb_levels.h
+/src/pb_replay.h
+/src/pb_version.h
+/src/pb_gfx.h
+/src/pb_backdrop.h
+/src/pb_frame.h
+/src/pb_boss.h
+/src/pb_pal.h
+/src/pb_title.h
+/src/pb_menu.h
+/src/pb_demo.h
+/src/pb_howto.h
+/src/pb_cards.h
+/src/pb_font.h
+/src/pb_password.h
+/src/pb_ending.h
+/src/pb_physics.h
+/src/pb_vs.h
+/src/pb_vscard.h
+/src/pb_crew.h
+/src/pb_buildcfg.h
+/src/pb_intro.h
+/src/pb_opening.h
+/src/pb_audio.h
+/src/pb_text.h
+
+# BizHawk discovery-script outputs (VRAM dumps, screenshots of the original)
+/lua/out/
+
+__pycache__/
+*.pyc
+
+# Host harness binary
+/pbhost
+/pbhost.dSYM/
+
+# Dev screenshots (but documentation images are committed)
+*.png
+!docs/img/*.png

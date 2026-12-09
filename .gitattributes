@@ -1,0 +1,4 @@
+# LF everywhere, on every checkout. core.autocrlf would otherwise give a Windows
+# clone CRLF shell scripts, which bash under WSL cannot run.
+* text=auto eol=lf
+*.png binary
